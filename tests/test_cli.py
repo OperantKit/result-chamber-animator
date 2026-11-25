@@ -74,6 +74,16 @@ def test_cli_jsonl_input(tmp_path):
     assert mp4.exists()
 
 
+@pytest.mark.parametrize("suffix", [".okl", ".txt", ".csv", ".jsonl"])
+def test_cli_missing_input_is_a_one_line_error(tmp_path, capsys, suffix):
+    missing = tmp_path / f"absent{suffix}"
+    with pytest.raises(SystemExit) as exc_info:
+        main([str(missing), "--gif", str(tmp_path / "out.gif")])
+    assert exc_info.value.code == 2
+    assert capsys.readouterr().err == f"error: {missing}: no such file\n"
+    assert not (tmp_path / "out.gif").exists()
+
+
 def _write_okl_without_operandum(tmp_path):
     import pytest
 

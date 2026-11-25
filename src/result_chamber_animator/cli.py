@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -315,6 +316,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if not args.input.exists():
+        print(f"error: {args.input}: no such file", file=sys.stderr)
+        raise SystemExit(2)
     df = _load_records(args.input)
     frames = steps_from_dataframe(df, dt=args.dt)
     chamber = _chamber_for(frames, args.subject)
