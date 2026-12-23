@@ -21,14 +21,10 @@ Python 3.11 or newer. result-chamber-animator is not on PyPI yet. Install it fro
 pip install git+https://github.com/OperantKit/result-chamber-animator
 ```
 
-This is enough for CSV and JSONL input. To read OKL session logs as well, add session-recorder together with the OperantKit packages it needs:
+This is enough for CSV and JSONL input. To read OKL session logs as well, add experiment-core and session-recorder from PyPI:
 
 ```bash
-# Until the PyPI release, install from GitHub together with its OperantKit dependencies.
-pip install git+https://github.com/OperantKit/contingency-dsl-py \
-            git+https://github.com/OperantKit/contingency-py \
-            git+https://github.com/OperantKit/experiment-core \
-            git+https://github.com/OperantKit/session-recorder
+pip install operantkit-experiment-core operantkit-session-recorder
 ```
 
 MP4 output needs `ffmpeg` on `PATH`.
@@ -140,9 +136,6 @@ animate(
 
 ```bash
 python -m venv .venv
-# Until the PyPI release, install the OperantKit dependencies from GitHub first.
-.venv/bin/python -m pip install git+https://github.com/OperantKit/contingency-dsl-py \
-                                git+https://github.com/OperantKit/contingency-py
 .venv/bin/python -m pip install -e ".[dev]"
 .venv/bin/python -m pytest
 ```
